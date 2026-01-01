@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat&display=swap');
+
+* {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+body {
+  background: rgb(119, 185, 226);
+  overflow: hidden;
+  background-image: url("../sunset.png"); 
+  background-position: center center; /* centers it */
+  background-repeat: no-repeat;       /* prevents tiling */
+  background-size: cover;             /* fills screen nicely */
+}
+
+#scene {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+#card {
+  width: 740px;
+  height: 500px;
+   /*margin: 160px auto;            center horizontally */
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 1000px;          /* gives 3D depth */
+  transition: transform 1s ease-in-out;
+  cursor: pointer;
+  transition: transform 2.8s;   /*slow down flip*/
+}
+
+#card-front, #card-back {
+  border-radius: 10px;   /* round corners */
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;  /* hide back when rotated */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: rgb(43, 43, 43);
+  -webkit-box-shadow: 2px 2px 30px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.5);
+          box-shadow: 2px 2px 30px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+#card-front {
+  background-color: white;
+}
+
+#card-front-image {
+  width: 100%;           /* make it fit the card width */
+  height: auto;          /* maintain aspect ratio */
+  border: 20px solid rgb(250, 248, 234);  /* border color and thickness */
+  border-radius: 10px;   /* round corners */
+  object-fit: cover;     /* crop/scale nicely if needed */
+  margin: 160px auto;   /* space between image and text */
+}
+
+/* Back face styling */
+#card-back {
+  background-color: rgb(250, 248, 234);
+  transform: rotateY(180deg);
+}
+
+#card-back-image {
+  position: absolute;       /* position relative to card-front */
+  top: 20px;                /* distance from top */
+  right: 20px;              /* distance from right */
+  width: 100px;              /* size of the corner image */
+  height: 115px;
+  object-fit: cover;        /* scales nicely */
+  z-index: 10;              /* ensures it’s on top */
+}
+
+/* stamp */
+#card-back-image {
+  position: absolute;       /* position relative to card-front */
+  top: 33px;                /* distance from top */
+  right: 32px;              /* distance from right */
+  width: 75px;              /* size of the corner image */
+  height: 90px;
+  object-fit: cover;        /* scales nicely */
+  z-index: 10;              /* ensures it’s on top */
+}
+
+#card-back-image-border {
+  position: absolute;       /* position relative to card-front */
+  top: 20px;                /* distance from top */
+  right: 20px;              /* distance from right */
+  width: 100px;              /* size of the corner image */
+  height: 115px;
+  background-color: white;
+  object-fit: cover;        /* scales nicely */
+  z-index: 5;
+
+  /*idk if making a difference */
+  -webkit-box-shadow: 2px 2px 20px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.5);
+          box-shadow: 2px 2px 20px rgba(2, 2, 2, 0.25), 0 0 1px rgba(0, 0, 0, 0.5);
+  
+  --r: 6.5px;   /* hole radius */
+  --s: 16px;  /* spacing */
+
+  -webkit-mask:
+    /* top */
+    radial-gradient(circle at top left,
+      transparent 0 var(--r),
+      #000 calc(var(--r) + 1px))
+      top left / var(--s) var(--s) repeat-x,
+
+    /* bottom */
+    radial-gradient(circle at bottom left,
+      transparent 0 var(--r),
+      #000 calc(var(--r) + 1px))
+      bottom left / var(--s) var(--s) repeat-x,
+
+    /* left */
+    radial-gradient(circle at top left,
+      transparent 0 var(--r),
+      #000 calc(var(--r) + 1px))
+      top left / var(--s) var(--s) repeat-y,
+
+    /* right */
+    radial-gradient(circle at top right,
+      transparent 0 var(--r),
+      #000 calc(var(--r) + 1px))
+      top right / var(--s) var(--s) repeat-y;
+
+  mask:
+    /* top */
+    radial-gradient(circle at top left,
+      transparent 0 var(--r),
+      #000 calc(var(--r) + 1px))
+      top left / var(--s) var(--s) repeat-x,
+
+    /* bottom */
+    radial-gradient(circle at bottom left,
+      transparent 0 var(--r),
+      #000 calc(var(--r) + 1px))
+      bottom left / var(--s) var(--s) repeat-x,
+
+    /* left */
+    radial-gradient(circle at top left,
+      transparent 0 var(--r),
+      #000 calc(var(--r) + 1px))
+      top left / var(--s) var(--s) repeat-y,
+
+    /* right */
+    radial-gradient(circle at top right,
+      transparent 0 var(--r),
+      #000 calc(var(--r) + 1px))
+      top right / var(--s) var(--s) repeat-y;
+
+}
+
+/* polaroid */
+#card-back-image2 {
+  position: absolute;       /* position relative to card-front */
+  top: 140px;                /* distance from top */
+  right: 500px;               /* distance from right */
+  width: 170px;              /* size of the corner image */
+  height: 170px;
+  object-fit: cover;        /* scales nicely */
+  z-index: 10;              /* ensures it’s on top */
+  transform: rotate(-15deg);
+}
+
+#card-back-image2-border {
+  position: absolute;       /* position relative to card-front */
+  top: 120px;                /* distance from top */
+  right: 475px;              /* distance from right */
+  width: 210px;              /* size of the corner image */
+  height: 250px;
+  background-color: white;
+  object-fit: cover;        /* scales nicely */
+  z-index: 5;              /* ensures it’s on top */
+  transform: rotate(-15deg);
+  -webkit-box-shadow: 1px 1px 10px rgba(91, 91, 91, 0.25), 0 0 1px rgba(0, 0, 0, 0.5);
+          box-shadow: 1px 1px 20px rgba(83, 83, 83, 0.25), 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+/* box-shadow: offset-x offset-y blur-radius spread-radius color; */
+
+#card-back-line {
+  position: absolute;
+  top: 30px;
+  /* left: 370px; */
+  left: 320px;
+  width: 2px;
+  height: 440px;
+  background-color: rgb(40, 40, 40);
+  z-index: 5;
+}
+
+#card-back-text {
+  position: absolute;
+  /* top: 155px; */
+  top: 20px;
+  left: 340px;
+  width: 370px;
+  height: 400px;
+  font-size: 1.0rem;
+  color: rgb(43, 43, 43);
+  z-index: 5;
+  font-family: Caveat, cursive;
+}
+
+/*
+.moving-box {
+  width: 100px;
+  height: 100px;
+  background-color: #ff6347;
+  position: fixed;      
+  
+  animation: moveLeft 10s linear infinite;
+} 
+
+
+@keyframes moveLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-120vw);
+  }
+}
+  */
+
